@@ -1,0 +1,116 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.studyStack {
+  @include flex-column;
+  align-items: center;
+  gap: $spacing-4;
+  width: 100%;
+  max-width: 500px;
+}
+
+.start,
+.results {
+  text-align: center;
+
+  h2 {
+    margin-bottom: $spacing-2;
+  }
+
+  p {
+    color: $color-text-secondary;
+    margin-bottom: $spacing-4;
+  }
+}
+
+.header {
+  @include flex-between;
+  width: 100%;
+}
+
+.timer {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+}
+
+.score {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+}
+
+.card {
+  @include flex-center;
+  width: 100%;
+  min-height: 120px;
+  padding: $spacing-6;
+  background-color: $color-bg-primary;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  text-align: center;
+
+  p {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-medium;
+    margin: 0;
+  }
+}
+
+.input {
+  @include input-base;
+  width: 100%;
+  text-align: center;
+  font-size: $font-size-lg;
+  padding: $spacing-3;
+}
+
+.progress {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.finalScore {
+  margin-bottom: $spacing-2;
+}
+
+.scoreNumber {
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+}
+
+.scoreLabel {
+  font-size: $font-size-xl;
+  color: $color-text-muted;
+}
+
+.accuracy {
+  font-size: $font-size-lg;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-4;
+}
+
+.resultsList {
+  @include flex-column;
+  gap: $spacing-2;
+  margin-top: $spacing-6;
+  max-height: 200px;
+  overflow-y: auto;
+  @include custom-scrollbar;
+  width: 100%;
+}
+
+.resultItem {
+  @include flex-between;
+  padding: $spacing-2 $spacing-3;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+
+  &Correct {
+    background-color: rgba($color-success, 0.1);
+  }
+
+  &Incorrect {
+    background-color: rgba($color-error, 0.1);
+  }
+}

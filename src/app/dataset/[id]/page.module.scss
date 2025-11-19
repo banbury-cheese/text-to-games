@@ -1,0 +1,126 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.main {
+  max-width: $breakpoint-xl;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4;
+}
+
+.loading {
+  text-align: center;
+  padding: $spacing-8;
+  color: $color-text-muted;
+}
+
+.error {
+  color: $color-error;
+  margin-bottom: $spacing-4;
+}
+
+.toolbar {
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: $spacing-4;
+  margin-bottom: $spacing-4;
+}
+
+.search {
+  flex: 1;
+  max-width: 300px;
+}
+
+.actions {
+  @include flex-center;
+  gap: $spacing-2;
+}
+
+.tableCard {
+  margin-bottom: $spacing-4;
+}
+
+.tableContent {
+  overflow-x: auto;
+  @include custom-scrollbar;
+}
+
+.table {
+  width: 100%;
+  min-width: 600px;
+
+  th,
+  td {
+    padding: $spacing-3;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: $font-weight-semibold;
+    background-color: $color-bg-tertiary;
+    font-size: $font-size-sm;
+  }
+
+  td {
+    border-bottom: 1px solid $color-border;
+
+    input[type='text'] {
+      @include input-base;
+      width: 100%;
+    }
+
+    span {
+      cursor: pointer;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+
+  input[type='checkbox'] {
+    cursor: pointer;
+  }
+}
+
+.gamesCard {
+  margin-bottom: $spacing-4;
+}
+
+.gamesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: $spacing-3;
+}
+
+.gameButton {
+  @include flex-column;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-4;
+  background-color: $color-bg-tertiary;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary;
+    color: $color-text-inverse;
+    border-color: $color-primary;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.gameIcon {
+  font-size: 1.5rem;
+}
+
+.gameName {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}

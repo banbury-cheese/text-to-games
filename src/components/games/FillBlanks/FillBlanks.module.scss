@@ -1,0 +1,75 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.fillBlanks {
+  @include flex-column;
+  align-items: center;
+  gap: $spacing-6;
+  width: 100%;
+  max-width: 500px;
+}
+
+.empty {
+  color: $color-text-muted;
+}
+
+.prompt {
+  text-align: center;
+
+  h2 {
+    font-size: $font-size-2xl;
+    margin: 0 0 $spacing-2;
+  }
+}
+
+.hint {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  margin: 0;
+}
+
+.inputArea {
+  width: 100%;
+}
+
+.input {
+  @include input-base;
+  width: 100%;
+  text-align: center;
+  font-size: $font-size-lg;
+  padding: $spacing-4;
+
+  &Correct {
+    border-color: $color-success;
+    background-color: rgba($color-success, 0.05);
+  }
+
+  &Incorrect {
+    border-color: $color-error;
+    background-color: rgba($color-error, 0.05);
+  }
+}
+
+.result {
+  text-align: center;
+  padding: $spacing-3;
+
+  .correct {
+    color: $color-success;
+    font-weight: $font-weight-semibold;
+    margin: 0;
+  }
+
+  .incorrect {
+    color: $color-error;
+    margin: 0;
+
+    strong {
+      color: $color-text-primary;
+    }
+  }
+}
+
+.controls {
+  @include flex-center;
+}

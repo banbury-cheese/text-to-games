@@ -1,0 +1,63 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.card {
+  @include card;
+  overflow: hidden;
+
+  // Variants
+  &--default {
+    background-color: $color-bg-primary;
+  }
+
+  &--elevated {
+    box-shadow: $shadow-md;
+  }
+
+  &--outline {
+    box-shadow: none;
+    border: 1px solid $color-border;
+  }
+
+  // Padding
+  &--padding-none {
+    padding: 0;
+  }
+
+  &--padding-sm {
+    padding: $spacing-3;
+  }
+
+  &--padding-md {
+    padding: $spacing-4;
+  }
+
+  &--padding-lg {
+    padding: $spacing-6;
+  }
+
+  // Sub-components
+  &__header {
+    padding-bottom: $spacing-3;
+    border-bottom: 1px solid $color-border;
+    margin-bottom: $spacing-3;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin: 0;
+  }
+
+  &__content {
+    flex: 1;
+  }
+
+  &__footer {
+    padding-top: $spacing-3;
+    border-top: 1px solid $color-border;
+    margin-top: $spacing-3;
+    @include flex-between;
+  }
+}

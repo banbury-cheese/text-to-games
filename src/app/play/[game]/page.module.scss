@@ -1,0 +1,18 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.loading,
+.error {
+  min-height: 100vh;
+  @include flex-center;
+  text-align: center;
+  padding: $spacing-4;
+
+  p {
+    color: $color-text-muted;
+  }
+}
+
+.error p {
+  color: $color-error;
+}

@@ -1,0 +1,74 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.flashcards {
+  @include flex-column;
+  align-items: center;
+  gap: $spacing-6;
+  width: 100%;
+  max-width: 500px;
+}
+
+.empty {
+  color: $color-text-muted;
+  text-align: center;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  cursor: pointer;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+
+  &__front,
+  &__back {
+    position: absolute;
+    inset: 0;
+    @include flex-center;
+    padding: $spacing-6;
+    background-color: $color-bg-primary;
+    border: 1px solid $color-border;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-lg;
+    backface-visibility: hidden;
+    text-align: center;
+
+    p {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-medium;
+      margin: 0;
+      word-break: break-word;
+
+      @include media-md {
+        font-size: $font-size-2xl;
+      }
+    }
+  }
+
+  &__back {
+    transform: rotateY(180deg);
+    background-color: $color-primary;
+    color: $color-text-inverse;
+    border-color: $color-primary;
+  }
+}
+
+.hint {
+  position: absolute;
+  bottom: $spacing-3;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.controls {
+  @include flex-center;
+  gap: $spacing-3;
+  flex-wrap: wrap;
+}
+
+.lastCard {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}

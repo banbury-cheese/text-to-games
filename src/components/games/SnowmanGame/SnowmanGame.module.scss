@@ -1,0 +1,184 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.snowman {
+  @include flex-column;
+  align-items: center;
+  gap: $spacing-4;
+  width: 100%;
+  max-width: 500px;
+}
+
+.empty {
+  color: $color-text-muted;
+}
+
+.hint {
+  text-align: center;
+  font-size: $font-size-lg;
+  color: $color-text-secondary;
+
+  p {
+    margin: 0;
+  }
+}
+
+.drawing {
+  position: relative;
+  width: 150px;
+  height: 200px;
+}
+
+.part {
+  position: absolute;
+  background-color: $color-text-primary;
+  border-radius: 50%;
+}
+
+.base {
+  width: 80px;
+  height: 80px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.middle {
+  width: 60px;
+  height: 60px;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.head {
+  width: 40px;
+  height: 40px;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.leftArm {
+  width: 40px;
+  height: 6px;
+  bottom: 90px;
+  left: 10px;
+  border-radius: 3px;
+  transform: rotate(-20deg);
+}
+
+.rightArm {
+  width: 40px;
+  height: 6px;
+  bottom: 90px;
+  right: 10px;
+  border-radius: 3px;
+  transform: rotate(20deg);
+}
+
+.face {
+  width: 5px;
+  height: 5px;
+  bottom: 135px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: $color-error;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background-color: $color-text-primary;
+    border-radius: 50%;
+    top: -8px;
+  }
+
+  &::before {
+    left: -8px;
+  }
+
+  &::after {
+    left: 8px;
+  }
+}
+
+.word {
+  @include flex-center;
+  gap: $spacing-2;
+  flex-wrap: wrap;
+}
+
+.letter {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  font-family: $font-family-mono;
+  min-width: 1.5em;
+  text-align: center;
+}
+
+.wrongCount {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.result {
+  text-align: center;
+
+  .won {
+    color: $color-success;
+    font-weight: $font-weight-semibold;
+    margin-bottom: $spacing-3;
+  }
+
+  .lost {
+    color: $color-error;
+    margin-bottom: $spacing-3;
+
+    strong {
+      color: $color-text-primary;
+    }
+  }
+}
+
+.keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $spacing-1;
+  max-width: 350px;
+}
+
+.key {
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  background-color: $color-bg-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: $color-bg-tertiary;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &Correct {
+    background-color: rgba($color-success, 0.2);
+    border-color: $color-success;
+  }
+
+  &Wrong {
+    background-color: rgba($color-error, 0.2);
+    border-color: $color-error;
+    opacity: 0.5;
+  }
+}

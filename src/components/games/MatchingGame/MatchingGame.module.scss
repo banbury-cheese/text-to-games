@@ -1,0 +1,75 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.matching {
+  @include flex-column;
+  align-items: center;
+  gap: $spacing-4;
+  width: 100%;
+  max-width: 700px;
+}
+
+.complete {
+  text-align: center;
+
+  h2 {
+    color: $color-success;
+    margin-bottom: $spacing-2;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-3;
+  width: 100%;
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.item {
+  @include flex-center;
+  padding: $spacing-3;
+  min-height: 80px;
+  background-color: $color-bg-primary;
+  border: 2px solid $color-border;
+  border-radius: $radius-lg;
+  font-size: $font-size-sm;
+  text-align: center;
+  cursor: pointer;
+  transition: all $transition-fast;
+  word-break: break-word;
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &Selected {
+    border-color: $color-primary;
+    background-color: rgba($color-primary, 0.1);
+  }
+
+  &Matched {
+    border-color: $color-success;
+    background-color: rgba($color-success, 0.1);
+    opacity: 0.6;
+  }
+
+  &Incorrect {
+    border-color: $color-error;
+    background-color: rgba($color-error, 0.1);
+  }
+}
+
+.progress {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  margin: 0;
+}

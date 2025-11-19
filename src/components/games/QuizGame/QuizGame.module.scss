@@ -1,0 +1,96 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.quiz {
+  @include flex-column;
+  align-items: center;
+  gap: $spacing-6;
+  width: 100%;
+  max-width: 600px;
+}
+
+.empty {
+  color: $color-text-muted;
+}
+
+.question {
+  text-align: center;
+
+  h2 {
+    font-size: $font-size-2xl;
+    margin: 0 0 $spacing-2;
+  }
+}
+
+.hint {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  margin: 0;
+}
+
+.options {
+  @include flex-column;
+  gap: $spacing-3;
+  width: 100%;
+}
+
+.option {
+  @include flex-center;
+  gap: $spacing-3;
+  width: 100%;
+  padding: $spacing-4;
+  background-color: $color-bg-primary;
+  border: 2px solid $color-border;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  text-align: left;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+    background-color: rgba($color-primary, 0.05);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &Correct {
+    border-color: $color-success;
+    background-color: rgba($color-success, 0.1);
+  }
+
+  &Incorrect {
+    border-color: $color-error;
+    background-color: rgba($color-error, 0.1);
+  }
+}
+
+.optionKey {
+  @include flex-center;
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-sm;
+  background-color: $color-bg-tertiary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  flex-shrink: 0;
+}
+
+.optionText {
+  flex: 1;
+}
+
+.result {
+  text-align: center;
+  padding: $spacing-3;
+
+  .correct {
+    color: $color-success;
+    font-weight: $font-weight-semibold;
+  }
+
+  .incorrect {
+    color: $color-error;
+  }
+}

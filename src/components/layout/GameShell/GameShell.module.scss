@@ -1,0 +1,113 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: $color-bg-secondary;
+
+  &__header {
+    @include flex-between;
+    padding: $spacing-4;
+    background-color: $color-bg-primary;
+    border-bottom: 1px solid $color-border;
+
+    @include media-md {
+      padding: $spacing-4 $spacing-6;
+    }
+  }
+
+  &__title {
+    @include flex-center;
+    gap: $spacing-3;
+
+    h1 {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      margin: 0;
+
+      @include media-md {
+        font-size: $font-size-xl;
+      }
+    }
+  }
+
+  &__stats {
+    @include flex-center;
+    gap: $spacing-4;
+
+    @include media-md {
+      gap: $spacing-6;
+    }
+  }
+
+  &__stat {
+    @include flex-column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__label {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__value {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+
+    @include media-md {
+      font-size: $font-size-xl;
+    }
+  }
+
+  &__progress {
+    height: 4px;
+    background-color: $color-bg-tertiary;
+    overflow: hidden;
+  }
+
+  &__progressBar {
+    height: 100%;
+    background-color: $color-primary;
+    transition: width 0.3s ease;
+  }
+
+  &__content {
+    flex: 1;
+    @include flex-center;
+    padding: $spacing-4;
+
+    @include media-md {
+      padding: $spacing-8;
+    }
+  }
+
+  &__footer {
+    padding: $spacing-3 $spacing-4;
+    background-color: $color-bg-primary;
+    border-top: 1px solid $color-border;
+  }
+
+  &__controls {
+    @include flex-center;
+    gap: $spacing-4;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+
+    kbd {
+      display: inline-block;
+      padding: $spacing-1 $spacing-2;
+      font-family: $font-family-mono;
+      font-size: $font-size-xs;
+      background-color: $color-bg-tertiary;
+      border: 1px solid $color-border;
+      border-radius: $radius-sm;
+      margin-right: $spacing-1;
+    }
+  }
+}

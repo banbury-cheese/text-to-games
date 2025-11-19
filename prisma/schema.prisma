@@ -1,0 +1,76 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  directUrl  = env("DIRECT_URL")
+  extensions = [vector]
+}
+
+model Source {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
+  name        String?
+  mime        String?
+  storagePath String?   @map("storage_path")
+  textLong    String?   @map("text_long")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  datasets    Dataset[]
+
+  @@map("sources")
+}
+
+model Dataset {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sourceId  String   @map("source_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  title     String?
+  meta      Json?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  source    Source   @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  pairs     Pair[]
+
+  @@map("datasets")
+}
+
+model Pair {
+  id        String                       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  datasetId String                       @map("dataset_id") @db.Uuid
+  left      String
+  right     String
+  meta      Json?
+  embedding Unsupported("vector(1536)")?
+  dataset   Dataset                      @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  progress  Progress[]
+
+  @@map("pairs")
+}
+
+model Progress {
+  userId   String   @map("user_id") @db.Uuid
+  pairId   String   @map("pair_id") @db.Uuid
+  bucket   Int      @default(1) @db.SmallInt
+  lastSeen DateTime @default(now()) @map("last_seen") @db.Timestamptz
+  accuracy Decimal  @default(0) @db.Decimal
+  attempts Int      @default(0)
+  pair     Pair     @relation(fields: [pairId], references: [id], onDelete: Cascade)
+
+  @@id([userId, pairId])
+  @@map("progress")
+}
+
+model GameSession {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  game      String
+  datasetId String    @map("dataset_id") @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  startedAt DateTime  @default(now()) @map("started_at") @db.Timestamptz
+  endedAt   DateTime? @map("ended_at") @db.Timestamptz
+  score     Int?
+  total     Int?
+
+  @@map("game_sessions")
+}

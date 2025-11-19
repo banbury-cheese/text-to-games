@@ -1,0 +1,94 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+  background-color: $color-bg-primary;
+  border-bottom: 1px solid $color-border;
+
+  &__container {
+    @include flex-between;
+    max-width: $breakpoint-xl;
+    margin: 0 auto;
+    padding: $spacing-3 $spacing-4;
+
+    @include media-md {
+      padding: $spacing-4 $spacing-6;
+    }
+  }
+
+  &__logo {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-primary-dark;
+    }
+  }
+
+  &__nav {
+    @include flex-center;
+    gap: $spacing-4;
+  }
+
+  &__link {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+    text-decoration: none;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+  }
+
+  &__user {
+    position: relative;
+  }
+
+  &__avatar {
+    @include flex-center;
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-full;
+    background-color: $color-primary;
+    color: $color-text-inverse;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    border: none;
+    cursor: pointer;
+    transition: background-color $transition-fast;
+
+    &:hover {
+      background-color: $color-primary-dark;
+    }
+  }
+
+  &__menu {
+    position: absolute;
+    top: calc(100% + $spacing-2);
+    right: 0;
+    min-width: 200px;
+    padding: $spacing-3;
+    background-color: $color-bg-primary;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+
+    @include flex-column;
+    gap: $spacing-2;
+  }
+
+  &__email {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    padding-bottom: $spacing-2;
+    border-bottom: 1px solid $color-border;
+    @include truncate;
+  }
+}

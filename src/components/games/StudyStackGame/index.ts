@@ -1,0 +1,1 @@
+export { StudyStackGame } from './StudyStackGame';

@@ -1,0 +1,68 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.main {
+  min-height: calc(100vh - 65px);
+  @include flex-center;
+  padding: $spacing-4;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.form {
+  @include flex-column;
+  gap: $spacing-4;
+}
+
+.error {
+  color: $color-error;
+  font-size: $font-size-sm;
+  text-align: center;
+  margin: 0;
+}
+
+.divider {
+  position: relative;
+  text-align: center;
+  margin: $spacing-4 0;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background-color: $color-border;
+  }
+
+  &::before {
+    left: 0;
+  }
+
+  &::after {
+    right: 0;
+  }
+
+  span {
+    padding: 0 $spacing-2;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    background-color: $color-bg-primary;
+  }
+}
+
+.footer {
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-top: $spacing-4;
+
+  a {
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
